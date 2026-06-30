@@ -1,0 +1,14 @@
+# Core (required to run the pipeline end-to-end)
+opencv-python>=4.8
+numpy>=1.24
+PyYAML>=6.0
+
+# Optional - enables the YOLOv8 detector backend.
+# Install with:  pip install ultralytics
+# ultralytics>=8.0
+
+# Optional - enables real SMB/CIFS archiving (local fallback used otherwise).
+# pysmb>=1.2
+
+# Dev / test
+pytest>=7.0

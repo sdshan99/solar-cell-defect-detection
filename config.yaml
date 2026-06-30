@@ -1,0 +1,36 @@
+# Configuration for the solar cell EL defect-detection pipeline.
+# Every value here overrides the in-code defaults; CLI flags override this file.
+
+detector:
+  model_path: models/solar_defects.pt   # used by the YOLO backend if present
+  backend: auto                          # auto | yolo | classical
+  conf: 0.25                             # YOLO confidence threshold
+  min_area_ratio: 0.0003                 # classical: min defect size (frac of image)
+
+severity:
+  critical_count: 3                      # >= this many defects -> CRITICAL
+  critical_labels:                       # any of these -> CRITICAL on its own
+    - crack
+  min_confidence: 0.3                    # ignore detections below this
+
+mes:
+  enabled: false                         # set true (or pass --mes) to stream to MES
+  host: 127.0.0.1
+  port: 9000
+  timeout: 5.0
+  line_id: LINE-01
+  station: EL-INSPECT-01
+
+smb:
+  enabled: false                         # set true (or pass --smb) to archive to SMB
+  username: user
+  password: password
+  client_name: el-inspect-client
+  server_name: fileserver
+  server_ip: 192.168.1.10
+  port: 445
+  share: solar_el_images
+  use_ntlm_v2: true
+  local_fallback_dir: archive            # used when SMB is disabled/unreachable
+
+output_dir: output
